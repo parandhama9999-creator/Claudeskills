@@ -26,3 +26,7 @@ Python 3.8+, nothing to pip install. Education and tooling only, not financial a
 
 - **Claude Code on the web:** attach this repo to the session; skills in `.claude/skills/` load automatically.
 - **Your own computer:** `git clone` this repo, then `cp -r .claude/skills/* ~/.claude/skills/`.
+
+## Upload zips for the Claude app
+
+`zips/` has one zip per skill, ready to upload in the Claude app (**Settings → Capabilities → Skills → Upload skill**). In these copies, descriptions are shortened to fit the app's 1,024-character limit and the Claude Code-only `argument-hint` field is removed; the skills themselves are unchanged.
