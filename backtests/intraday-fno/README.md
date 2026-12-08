@@ -23,3 +23,18 @@ Slippage check (real prices, 1.5% wings): 2× slippage → 17.0% a year, 3× →
 
 ## Not modelled
 Fills worse than the opening print, a stop-loss inside the day (the replay can't tell the order of the day's highs and lows, so the trade is held to the close), extra expiry-day margin (SEBI ELM), taxes, and holiday-shifted expiries. SEBI found about 9 in 10 individual F&O traders lost money in FY2024-25.
+
+## Short straddle and strangle, with and without stop-loss (real NSE prices, all 725 days)
+
+`bhav_all.py` downloads NSE's daily F&O price files. `sellgrid.py` sells at the real 09:15 open and buys back at the real close, or at a per-leg stop: a leg is closed if its own day high reaches entry × (1 + stop). Every combination trades the same number of lots, set by naked-straddle margin (12% of contract value, 14% on expiry days, 80% of capital). 64 combinations: straddle or 1/1.5/2% strangle × naked or 1.5% wings × every day or expiry only × no stop or 25/50/100% per-leg stop. Full results in `sellgrid_results.json`.
+
+| Combination | 3 yrs per year / worst fall | Unseen year | With 2× slippage and stops filled 5% worse | Worst day |
+|---|---|---|---|---|
+| **Straddle, expiry days only, 50% per-leg stop** | **21.0% / 5.6%** | **39.8%** | **14.6% / 11.8%** | −₹19,886 |
+| Strangle 1.5%, expiry days only, no stop | 6.3% / 3.4% | 8.6% | 4.7% / 2.1% | −₹21,080 |
+| Strangle 2%, expiry days only, no stop | 3.3% / 0.4% | 5.6% | 1.3% / 1.1% | −₹2,404 |
+| Strangle 1%, every day, 100% stop | 30.5% / 9.6% | 39.0% | 2.2% / 18.3% | −₹24,972 |
+| Straddle, every day, 100% stop | 89.5% / 17.2% | 197.7% | 24.1% / 29.2% | −₹1,49,689 |
+| Straddle, every day, no stop | 70.6% / 28.0% | 114.0% | 42.0% / 31.0% | −₹2,13,447 |
+
+Findings: real at-the-money straddles fell from open to close on 68% of days. Opening prints were not inflated against model fair value. Stops on every-day strategies look good with ideal fills but fall apart once stop fills slip; the expiry-day straddle with a 50% stop held up best. Adding 1.5% wings at the same lot count lost money in most combinations, because buying the wings cost more than they saved. Unhedged short options have no limit on how much a day can lose.
