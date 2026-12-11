@@ -38,3 +38,17 @@ Fills worse than the opening print, a stop-loss inside the day (the replay can't
 | Straddle, every day, no stop | 70.6% / 28.0% | 114.0% | 42.0% / 31.0% | −₹2,13,447 |
 
 Findings: real at-the-money straddles fell from open to close on 68% of days. Opening prints were not inflated against model fair value. Stops on every-day strategies look good with ideal fills but fall apart once stop fills slip; the expiry-day straddle with a 50% stop held up best. Adding 1.5% wings at the same lot count lost money in most combinations, because buying the wings cost more than they saved. Unhedged short options have no limit on how much a day can lose.
+
+## Which is most "evergreen"? (`evergreen.py`, Jan 2024 – Nov 2026, 35 full months)
+
+| Strategy | Months up | Quarters up | Worst month | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| Strangle 1.5%, expiry days, no stop (real prices) | 89% | 91% | −1.7% | +8% | +2% | +8% |
+| Straddle, expiry days, 50% per-leg stop (real prices) | 71% | 82% | −2.5% | +23% | +6% | +38% |
+| Straddle, every day, no stop (real prices) | 77% | 91% | −14.6% | +36% | +82% | +84% |
+| Delivery momentum + market filter | 43% | 55% | −7.4% | +47% | +7% | −6% |
+| Nifty 50 buy and hold | 54% | 55% | −11.1% | +9% | +10% | −1% |
+
+Time of day (real hourly Nifty): 09:15–10:15 is the most volatile hour (0.54% average range against about 0.30% from 11:15 to 14:15). In the calibrated simulation, selling the straddle at 10:15 rather than 09:15 gave a higher average and win rate; on non-expiry days, selling at 11:15 cut the worst day from −774 to −175 points.
+
+Blend (rebalanced monthly): 50% momentum + 50% expiry straddle → 18.8% a year, 71% of months up, worst month −4.4%, every year positive.
