@@ -52,3 +52,19 @@ Findings: real at-the-money straddles fell from open to close on 68% of days. Op
 Time of day (real hourly Nifty): 09:15–10:15 is the most volatile hour (0.54% average range against about 0.30% from 11:15 to 14:15). In the calibrated simulation, selling the straddle at 10:15 rather than 09:15 gave a higher average and win rate; on non-expiry days, selling at 11:15 cut the worst day from −774 to −175 points.
 
 Blend (rebalanced monthly): 50% momentum + 50% expiry straddle → 18.8% a year, 71% of months up, worst month −4.4%, every year positive.
+
+## Monthly strategies (real NSE monthly-expiry prices, 36 series, Dec 2023 – Nov 2026)
+
+`bhav_monthly.py` keeps the current monthly series from every daily file. `monthly_opt.py` sells at a leg's real open on the entry day and holds to the monthly expiry close. A per-leg stop is checked against each day's high; if the leg opens above the stop after an overnight gap, it fills at the open. 72 combinations: straddle or 2/3/5% strangle × naked or 2% condor wings × entry at series start, 10 or 5 trading days before expiry × no stop or 50/100% per-leg stop. Full table in `monthly_table.txt`.
+
+| Monthly strategy | Per year / worst fall | Months up | Worst month | Stress (2× slippage, stops 5% worse) |
+|---|---|---|---|---|
+| Strangle 2%, 10 days before expiry, 100% per-leg stop | 12.7% / 4.0% | 50% | −3.2% | 10.9% |
+| Strangle 3%, 5 days before expiry, no stop | 10.5% / 2.6% | 94% | −2.6% | 9.9% |
+| Strangle 5%, 10 days before expiry, no stop | 11.6% / 0.0% | 100% | +0.2% | 11.0% |
+| Any naked strangle or straddle held from series start | −14% to −26% | — | −42% to −58% | — |
+| Iron condors (2% wings) | about 4% or worse | — | — | — |
+
+Long-run check (5 years of Nifty daily closes): naked monthly strangles keep only 0.05–0.07% of the Nifty's value per trade before costs, about 4% a year at full margin, and the worst move would cost 5.6–6.6% of the Nifty's value (about −40% of capital at full margin). The 100%-win result comes from 36 months that missed the rare big move; it is not an edge.
+
+Blend: 50% delivery momentum + 50% strangle 2% with 100% stop → 14.3% a year, 66% of months up, worst month −3.8%, worst fall 6.8%, every year positive.
